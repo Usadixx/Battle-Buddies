@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dqkxslujmodow"]
+
+[ext_resource type="Texture2D" uid="uid://cbhsp5iplv17a" path="res://assets/character/idle.png" id="1_6nn2t"]
+[ext_resource type="Script" uid="uid://3j6a7hsl7cvn" path="res://scripts/statemachine/statemachine.gd" id="2_cuyo6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxwtt"]
+radius = 6.0
+height = 32.0
+
+[node name="Character" type="CharacterBody2D" unique_id=463113665]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1650498574]
+texture = ExtResource("1_6nn2t")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=221128047]
+shape = SubResource("CapsuleShape2D_nxwtt")
+debug_color = Color(0.3486056, 0.0010987287, 0.8379441, 0.41960785)
+
+[node name="GrabRay" type="RayCast2D" parent="." unique_id=1895701288]
+position = Vector2(0, 16)
+target_position = Vector2(0, 5)
+
+[node name="StateMachine" type="Node" parent="." unique_id=2063053522 node_paths=PackedStringArray("parent")]
+script = ExtResource("2_cuyo6")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://3j6a7hsl7cvn"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=120990120]
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=531513542]
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=967623378]
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1861717420]
+
+[node name="Grab" type="Node" parent="StateMachine" unique_id=1795231518]
+
+[node name="Throw" type="Node" parent="StateMachine" unique_id=571656628]
+
+[node name="Vulnerable" type="Node" parent="StateMachine" unique_id=603472885]
