@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://dqkxslujmodow"]
 
 [ext_resource type="Texture2D" uid="uid://cbhsp5iplv17a" path="res://assets/character/idle.png" id="1_6nn2t"]
+[ext_resource type="Script" uid="uid://vcb1qinif520" path="res://scripts/character/character.gd" id="1_fgi2k"]
 [ext_resource type="Script" uid="uid://3j6a7hsl7cvn" path="res://scripts/statemachine/statemachine.gd" id="2_cuyo6"]
+[ext_resource type="Script" uid="uid://ddsjnmcfhwp71" path="res://scripts/statemachine/states/idle.gd" id="3_mutn8"]
+[ext_resource type="Script" uid="uid://8jbjd3ctknsw" path="res://scripts/statemachine/states/move.gd" id="5_f8hpl"]
+[ext_resource type="Script" uid="uid://jd0tcy5uw07c" path="res://scripts/statemachine/states/jump.gd" id="6_7ex5l"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxwtt"]
 radius = 6.0
 height = 32.0
 
 [node name="Character" type="CharacterBody2D" unique_id=463113665]
+script = ExtResource("1_fgi2k")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1650498574]
+unique_name_in_owner = true
 texture = ExtResource("1_6nn2t")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=221128047]
@@ -26,10 +32,13 @@ parent = NodePath("..")
 metadata/_custom_type_script = "uid://3j6a7hsl7cvn"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=120990120]
+script = ExtResource("3_mutn8")
 
 [node name="Move" type="Node" parent="StateMachine" unique_id=531513542]
+script = ExtResource("5_f8hpl")
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=967623378]
+script = ExtResource("6_7ex5l")
 
 [node name="Fall" type="Node" parent="StateMachine" unique_id=1861717420]
 

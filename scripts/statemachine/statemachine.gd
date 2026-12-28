@@ -10,7 +10,7 @@ var current_state : State
 
 func _ready() -> void:
 	await owner.ready
-	for state : State in get_children():
+	for state in get_children():
 		if state is not State: continue
 		state.process_mode = Node.PROCESS_MODE_DISABLED
 		state.transition_to.connect(state_transition)
