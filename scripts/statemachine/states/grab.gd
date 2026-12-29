@@ -6,7 +6,7 @@ var tween : Tween
 func enter() -> void:
 	#animator.play("grab")
 	parent.grab_parent = parent.grab_ray.get_collider()
-	if parent.grab_parent is not CharacterBody2D: return
+	if !parent.grab_parent.is_in_group("Grabbable"): return
 	tween = create_tween()
 	grab_stun.start()
 	parent.can_move = false

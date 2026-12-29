@@ -19,10 +19,10 @@ func handle_input(_event : InputEvent) -> void: basic_states(_event)
 func basic_states(event : InputEvent):
 	if Input.is_action_just_pressed("jump") and parent.buffer_timer.is_stopped() and parent.jumps == 0: parent.buffer_timer.start()
 	if event.is_action_pressed("jump") and Jump and parent.jumps > 0: transition_to.emit(Jump.name)
-	if Input.is_action_just_pressed("action"):
-		if parent.grab_ray.is_colliding() and Action: transition_to.emit(Action.name)
-	elif parent.grab_parent:
-		transition_to.emit("throw")
+	if !parent.grab_parent:
+		if Input.is_action_just_pressed("action") and parent.grab_ray.is_colliding() and Action: transition_to.emit(Action.name)
+	else:
+		if Input.is_action_just_pressed("action"): transition_to.emit("throw")
 
 func check_floor():
 	parent.jumps = parent.JumpAmount
