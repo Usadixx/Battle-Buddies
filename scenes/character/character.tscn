@@ -6,44 +6,94 @@
 [ext_resource type="Script" uid="uid://ddsjnmcfhwp71" path="res://scripts/statemachine/states/idle.gd" id="3_mutn8"]
 [ext_resource type="Script" uid="uid://8jbjd3ctknsw" path="res://scripts/statemachine/states/move.gd" id="5_f8hpl"]
 [ext_resource type="Script" uid="uid://jd0tcy5uw07c" path="res://scripts/statemachine/states/jump.gd" id="6_7ex5l"]
+[ext_resource type="Script" uid="uid://csm7g1ht2etcg" path="res://scripts/statemachine/states/fall.gd" id="7_bix7t"]
+[ext_resource type="Script" uid="uid://sp0c4jw8le8c" path="res://scripts/statemachine/states/grab.gd" id="8_bblvu"]
+[ext_resource type="Script" uid="uid://bes6kdp6l6i4y" path="res://scripts/statemachine/states/throw.gd" id="9_l884r"]
+[ext_resource type="Script" uid="uid://bl1rqi18f440i" path="res://scripts/statemachine/states/vulnerable.gd" id="9_q52vl"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxwtt"]
-radius = 6.0
-height = 32.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q52vl"]
+size = Vector2(10, 26)
 
 [node name="Character" type="CharacterBody2D" unique_id=463113665]
+collision_layer = 2
+collision_mask = 3
+floor_constant_speed = true
+floor_max_angle = 1.553343
+floor_snap_length = 12.0
 script = ExtResource("1_fgi2k")
+Acceleration = 600.0
+Deceleration = 800.0
+
+[node name="Label" type="Label" parent="." unique_id=2088358644]
+offset_left = 16.0
+offset_top = -38.0
+offset_right = 56.0
+offset_bottom = -15.0
+text = "dds"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1650498574]
 unique_name_in_owner = true
 texture = ExtResource("1_6nn2t")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=221128047]
-shape = SubResource("CapsuleShape2D_nxwtt")
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_q52vl")
 debug_color = Color(0.3486056, 0.0010987287, 0.8379441, 0.41960785)
 
 [node name="GrabRay" type="RayCast2D" parent="." unique_id=1895701288]
+unique_name_in_owner = true
 position = Vector2(0, 16)
 target_position = Vector2(0, 5)
+collision_mask = 2
 
-[node name="StateMachine" type="Node" parent="." unique_id=2063053522 node_paths=PackedStringArray("parent")]
+[node name="GrabPosition" type="Marker2D" parent="." unique_id=637995449]
+unique_name_in_owner = true
+position = Vector2(0, -59)
+
+[node name="JumpBuffer" type="Timer" parent="." unique_id=1843679681]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.25
+one_shot = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=2063053522 node_paths=PackedStringArray("parent", "starting_state")]
+unique_name_in_owner = true
 script = ExtResource("2_cuyo6")
 parent = NodePath("..")
+starting_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://3j6a7hsl7cvn"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=120990120]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=120990120 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("3_mutn8")
+Jump = NodePath("../Jump")
+Action = NodePath("../Grab")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=531513542]
+[node name="Move" type="Node" parent="StateMachine" unique_id=531513542 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("5_f8hpl")
+Jump = NodePath("../Jump")
+Action = NodePath("../Grab")
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=967623378]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=967623378 node_paths=PackedStringArray("Jump")]
 script = ExtResource("6_7ex5l")
+Jump = NodePath(".")
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=1861717420]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1861717420 node_paths=PackedStringArray("Jump", "Action")]
+script = ExtResource("7_bix7t")
+Jump = NodePath(".")
+Action = NodePath("../Grab")
 
 [node name="Grab" type="Node" parent="StateMachine" unique_id=1795231518]
+script = ExtResource("8_bblvu")
+
+[node name="GrabStun" type="Timer" parent="StateMachine/Grab" unique_id=2030603313]
+unique_name_in_owner = true
+wait_time = 0.3
+one_shot = true
 
 [node name="Throw" type="Node" parent="StateMachine" unique_id=571656628]
+script = ExtResource("9_l884r")
 
 [node name="Vulnerable" type="Node" parent="StateMachine" unique_id=603472885]
+script = ExtResource("9_q52vl")
+
+[connection signal="timeout" from="StateMachine/Grab/GrabStun" to="StateMachine/Grab" method="_on_grab_timeout"]

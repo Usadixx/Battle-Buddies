@@ -1,3 +1,17 @@
 [gd_scene format=3 uid="uid://c8whhcj5qbh87"]
 
+[ext_resource type="PackedScene" uid="uid://dqkxslujmodow" path="res://scenes/character/character.tscn" id="1_o5qli"]
+
 [node name="Main" type="Node" unique_id=401157012]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=34889393]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=579221185]
+position = Vector2(167, 0)
+polygon = PackedVector2Array(345, 0, 345, 168, 97, 168, 9, 216, -167, 216, -167, 352, 553, 344, 550, 1)
+
+[node name="Character" parent="StaticBody2D" unique_id=463113665 instance=ExtResource("1_o5qli")]
+position = Vector2(344, 64)
+
+[node name="Character2" parent="StaticBody2D" unique_id=1131089079 instance=ExtResource("1_o5qli")]
+position = Vector2(344, 144)

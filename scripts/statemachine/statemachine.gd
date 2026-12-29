@@ -1,12 +1,15 @@
 extends Node
 class_name StateMachine
 
-@export var parent : Node2D
+@export var parent : CharacterBody2D
 @export var animator : AnimationPlayer
 @export var starting_state : State
 
 var states : Dictionary = {}
-var current_state : State
+var current_state : State:
+	set(new):
+		current_state = new
+		$"../Label".text = str(current_state.name)
 
 func _ready() -> void:
 	await owner.ready
@@ -19,6 +22,7 @@ func _ready() -> void:
 		state.animator = animator
 		states[state.name.to_lower()] = state
 	if !starting_state: return
+	parent.transition_to.connect(state_transition)
 	state_transition(starting_state.name)
 
 func _process(delta: float) -> void:

@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Character
 
+signal transition_to(state : String)
+
 @export_category("Stats")
 @export var Speed : float = 115
 @export var Acceleration : float = 450
@@ -13,6 +15,13 @@ class_name Character
 @export_range(0, 7) var device : int = 0
 
 @onready var sprite: Sprite2D = %Sprite
+@onready var machine: StateMachine = %StateMachine
+@onready var buffer_timer: Timer = %JumpBuffer
+@onready var grab_ray: RayCast2D = %GrabRay
+@onready var grab_position: Marker2D = %GrabPosition
+
+var grab_parent = null
+var grabbed_by : Character = null
 
 var can_move : bool = true
 var can_face : bool = true
