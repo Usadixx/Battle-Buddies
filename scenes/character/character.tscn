@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dqkxslujmodow"]
 
-[ext_resource type="Texture2D" uid="uid://cbhsp5iplv17a" path="res://assets/character/idle.png" id="1_6nn2t"]
 [ext_resource type="Script" uid="uid://vcb1qinif520" path="res://scripts/character/character.gd" id="1_fgi2k"]
 [ext_resource type="Script" uid="uid://3j6a7hsl7cvn" path="res://scripts/statemachine/statemachine.gd" id="2_cuyo6"]
+[ext_resource type="Texture2D" uid="uid://b0dcdfygp7w72" path="res://assets/character/spritesheet.png" id="2_l884r"]
 [ext_resource type="Script" uid="uid://ddsjnmcfhwp71" path="res://scripts/statemachine/states/idle.gd" id="3_mutn8"]
 [ext_resource type="Script" uid="uid://8jbjd3ctknsw" path="res://scripts/statemachine/states/move.gd" id="5_f8hpl"]
 [ext_resource type="Script" uid="uid://jd0tcy5uw07c" path="res://scripts/statemachine/states/jump.gd" id="6_7ex5l"]
@@ -10,6 +10,133 @@
 [ext_resource type="Script" uid="uid://sp0c4jw8le8c" path="res://scripts/statemachine/states/grab.gd" id="8_bblvu"]
 [ext_resource type="Script" uid="uid://bes6kdp6l6i4y" path="res://scripts/statemachine/states/throw.gd" id="9_l884r"]
 [ext_resource type="Script" uid="uid://bl1rqi18f440i" path="res://scripts/statemachine/states/vulnerable.gd" id="9_q52vl"]
+
+[sub_resource type="Animation" id="Animation_l884r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0rlhq"]
+resource_name = "fall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_oe6dy"]
+resource_name = "grab"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_cuvpk"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_rvcjf"]
+resource_name = "jump"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_1pheb"]
+resource_name = "move"
+length = 0.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_h1xxs"]
+resource_name = "vulnerable"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_maja8"]
+_data = {
+&"RESET": SubResource("Animation_l884r"),
+&"fall": SubResource("Animation_0rlhq"),
+&"grab": SubResource("Animation_oe6dy"),
+&"idle": SubResource("Animation_cuvpk"),
+&"jump": SubResource("Animation_rvcjf"),
+&"move": SubResource("Animation_1pheb"),
+&"vulnerable": SubResource("Animation_h1xxs")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q52vl"]
 size = Vector2(10, 26)
@@ -33,7 +160,11 @@ text = "dds"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1650498574]
 unique_name_in_owner = true
-texture = ExtResource("1_6nn2t")
+texture = ExtResource("2_l884r")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=860378188]
+libraries/ = SubResource("AnimationLibrary_maja8")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=221128047]
 position = Vector2(0, 3)
@@ -48,7 +179,7 @@ collision_mask = 2
 
 [node name="GrabPosition" type="Marker2D" parent="." unique_id=637995449]
 unique_name_in_owner = true
-position = Vector2(0, -59)
+position = Vector2(0, -29)
 
 [node name="JumpBuffer" type="Timer" parent="." unique_id=1843679681]
 unique_name_in_owner = true
@@ -56,10 +187,11 @@ process_callback = 0
 wait_time = 0.25
 one_shot = true
 
-[node name="StateMachine" type="Node" parent="." unique_id=2063053522 node_paths=PackedStringArray("parent", "starting_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=2063053522 node_paths=PackedStringArray("parent", "animator", "starting_state")]
 unique_name_in_owner = true
 script = ExtResource("2_cuyo6")
 parent = NodePath("..")
+animator = NodePath("../Sprite/AnimationPlayer")
 starting_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://3j6a7hsl7cvn"
 

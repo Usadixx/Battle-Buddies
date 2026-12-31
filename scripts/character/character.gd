@@ -22,6 +22,7 @@ signal transition_to(state : String)
 
 var grab_parent = null
 var grabbed_by : Character = null
+var tween : Tween
 
 var can_move : bool = true
 var can_face : bool = true
@@ -41,7 +42,7 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if !can_move: return
-	var input_dir := Input.get_axis("left", "right")
+	var input_dir = MultiplayerInput.get_axis(device, "left", "right")
 	dir = sign(input_dir)
 	if dir != 0: face_dir = dir
 

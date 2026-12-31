@@ -1,7 +1,7 @@
 extends State
 
 func enter() -> void:
-	#animator.play("jump")
+	animator.play("jump")
 	parent.jumps -= 1
 	parent.velocity.y = -parent.JumpVelocity
 

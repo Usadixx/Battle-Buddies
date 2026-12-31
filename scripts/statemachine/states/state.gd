@@ -17,12 +17,12 @@ func physics_update(_delta : float) -> void: pass
 func handle_input(_event : InputEvent) -> void: basic_states(_event)
 
 func basic_states(event : InputEvent):
-	if Input.is_action_just_pressed("jump") and parent.buffer_timer.is_stopped() and parent.jumps == 0: parent.buffer_timer.start()
-	if event.is_action_pressed("jump") and Jump and parent.jumps > 0: transition_to.emit(Jump.name)
+	if MultiplayerInput.is_action_just_pressed(parent.device, "jump") and parent.buffer_timer.is_stopped() and parent.jumps == 0: parent.buffer_timer.start()
+	if MultiplayerInput.is_action_just_pressed(parent.device, "jump") and Jump and parent.jumps > 0: transition_to.emit(Jump.name)
 	if !parent.grab_parent:
-		if Input.is_action_just_pressed("action") and parent.grab_ray.is_colliding() and Action: transition_to.emit(Action.name)
+		if MultiplayerInput.is_action_just_pressed(parent.device, "action") and parent.grab_ray.is_colliding() and Action: transition_to.emit(Action.name)
 	else:
-		if Input.is_action_just_pressed("action"): transition_to.emit("throw")
+		if MultiplayerInput.is_action_just_pressed(parent.device, "action"): transition_to.emit("throw")
 
 func check_floor():
 	parent.jumps = parent.JumpAmount
