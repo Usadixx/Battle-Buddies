@@ -21,10 +21,10 @@ MultiplayerInput="*uid://dg6m17ysi7eld"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=320
-window/size/window_width_override=1280
-window/size/window_height_override=640
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/size/window_width_override=1390
+window/size/window_height_override=960
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 

@@ -29,6 +29,7 @@ func create_actions(device : int):
 		var joypad_events = InputMap.action_get_events(action).filter(is_joypad_action)
 		
 		if joypad_events.size() > 0:
+			if InputMap.has_action(new_action): return
 			InputMap.add_action(new_action)
 			device_actions[device][action] = new_action
 			
